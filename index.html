@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>외워바</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">영어 공부</p>
+        <h1>외워바</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggle">다크 모드</button>
+    </header>
+
+    <nav class="app-nav">
+      <button class="nav-button active" data-target="add-section">단어 추가</button>
+      <button class="nav-button" data-target="study-section">단어 암기 (플래시)</button>
+      <!-- 뜻 체크 섹션 제거 -->
+      <button class="nav-button" data-target="stats-section">학습 통계</button>
+      <button class="nav-button" data-target="game-section">영단어 게임</button>
+    </nav>
+
+    <main class="content-area">
+      <section id="add-section" class="panel active-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">새 단어 추가하기</p>
+            <h2>단어장에 직접 추가하세요</h2>
+          </div>
+          <p class="hint">단어와 뜻을 입력한 뒤 추가 버튼을 눌러주세요.</p>
+        </div>
+        <form id="addForm" class="control-card">
+          <div class="field-group">
+            <label for="wordInput">영단어</label>
+            <input id="wordInput" type="text" placeholder="apple" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="meaningInput">뜻</label>
+            <input id="meaningInput" type="text" placeholder="사과" autocomplete="off" />
+          </div>
+          <button type="submit" class="primary-button">단어 추가</button>
+        </form>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>저장된 단어</h3>
+            <span id="addNotice" class="status-text"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>영단어</th>
+                  <th>뜻</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="study-section" class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">단어 암기 (플래시카드)</p>
+            <h2>뜻을 보고 철자 연습 또는 단어 보고 뜻 확인</h2>
+          </div>
+          <p class="hint">스페이스로 뒤집기, 입력 후 확인하여 철자 체크, 다음 버튼으로 진행</p>
+        </div>
+        <div class="table-card full-width">
+          <div class="flashcard-area">
+            <div id="studyCard" class="flashcard">
+              <div class="front" id="studyFront">—</div>
+              <div class="back" id="studyBack">—</div>
+            </div>
+            <div class="flashcard-controls">
+              <input id="studyInput" type="text" placeholder="뜻을 보고 철자를 입력하세요" autocomplete="off" />
+              <div class="action-row">
+                <button class="primary-button" id="checkStudy">확인</button>
+                <button class="outline-button" id="nextStudy">다음</button>
+                <button class="outline-button" id="flipStudy">단어 보기</button>
+              </div>
+              <p id="studyResult" class="result-text"></p>
+              <!-- '알겠음/모름' 버튼 제거: 철자 입력 + 다음 버튼만 사용 -->
+            </div>
+          </div>
+        </div>
+        <div class="table-card full-width" style="margin-top:18px;">
+          <div class="table-header">
+            <h3>중요 단어</h3>
+            <span class="status-text">별표를 눌러 중요 단어를 관리하세요</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>중요</th>
+                  <th>영단어</th>
+                  <th>뜻</th>
+                </tr>
+              </thead>
+              <tbody id="importantTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-card full-width" style="margin-top:18px;">
+          <div class="table-header">
+            <h3>전체 단어</h3>
+            <span class="status-text">전체 단어 목록</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>중요</th>
+                  <th>영단어</th>
+                  <th>뜻</th>
+                </tr>
+              </thead>
+              <tbody id="memorizeTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 철자 체크와 암기를 통합하여 study-section으로 대체 -->
+
+      <!-- meaning-section 제거 -->
+
+      <!-- 개별 플래시카드 섹션은 통합되어 제거됨 -->
+
+      <section id="stats-section" class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">학습 통계</p>
+            <h2>학습 기록</h2>
+          </div>
+          <p class="hint">정답/오답, 연속 정답, Leitner 박스 분포</p>
+        </div>
+        <div class="table-card full-width">
+          <div class="stats-grid">
+            <div class="stat-block">
+              <h3 id="statCorrect">0</h3>
+              <p>정답 수</p>
+            </div>
+            <div class="stat-block">
+              <h3 id="statIncorrect">0</h3>
+              <p>오답 수</p>
+            </div>
+            <div class="stat-block">
+              <h3 id="statStreak">0</h3>
+              <p>최대 연속 정답</p>
+            </div>
+            <div class="stat-block">
+              <h3 id="statSessions">0</h3>
+              <p>학습 세션</p>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:18px;">
+            <h4>Leitner 분포</h4>
+            <div id="leitnerDist"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-section" class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">영단어 게임</p>
+            <h2>타이머형 퀴즈</h2>
+          </div>
+          <p class="hint">3분 동안 최대한 많은 문제를 맞혀 점수를 쌓으세요.</p>
+        </div>
+        <div class="score-card">
+          <div>
+            <span class="small-label">남은 시간</span>
+            <h3 id="timerText">03:00</h3>
+          </div>
+          <div>
+            <span class="small-label">현재 점수</span>
+            <h3 id="scoreText">0</h3>
+          </div>
+        </div>
+        <div class="game-card">
+          <p class="question-label">단어</p>
+          <h3 id="gameWord" class="question-text">게임을 시작하세요</h3>
+          <div class="choices-grid" id="gameChoices"></div>
+          <div class="action-row">
+            <button class="primary-button" id="startGame">게임 시작</button>
+            <button class="outline-button" id="resetGame">다시 시작</button>
+          </div>
+          <p id="gameResult" class="result-text"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
